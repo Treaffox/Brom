@@ -1,4 +1,4 @@
-"""Zentrale Parameter von [Br]om. Designentscheidungen stehen hier, nicht im Code."""
+"""Zentrale Parameter von Brom. Designentscheidungen stehen hier, nicht im Code."""
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -78,19 +78,18 @@ WEIGHTS = [
 DROP_GLYPHS = {"apple"}
 DROP_FEATURES = {"ss11"}
 
-# Glyph für die Element-Kachel [Br]. Kein eigener Codepoint, nur über dlig.
-ELEMENT_GLYPH = "Br.element"
-# Innenabstand zwischen „Br" und Rahmen links/rechts, in Versalhöhen. „Br" selbst
-# steht in voller Größe, die Kachel ergibt sich daraus (Black reicht bis -340,
-# so tief wie die tiefsten übrigen Zeichen).
-ELEMENT_PAD = 0.09
-
 # Zusätzlicher Abstand zwischen Punkt und Strich bei i, j, ï, ! ¡ ? ¿, als Anteil der
 # Punktbreite (wächst also mit dem Gewicht mit). 0.2 ≈ +20 Einheiten in Regular, +37 in Black.
 DOT_GAP_RATIO = 0.20
 
-# Obergrenze für die Oberkante des Punkts bei i, j, ï, fi: Oberlänge (Höhe von l) plus
-# DOT_TOP_RATIO × Punktgröße. Quadratische Punkte wachsen mit dem Gewicht nach oben und
-# standen in Bold 70, in Black 106 Einheiten über l (Geist 12–20, Inter 24–56).
-# 0.3 ergibt rund +28 in Regular (greift dort nicht), +44 in Bold, +55 in Black.
-DOT_TOP_RATIO = 0.30
+# Punkte auf i, j, ï und allen Kleinbuchstaben mit Punkt/Trema (dots.fit_dot_heights): Oberkante höchstens
+# Oberlänge (Höhe von l) + DOT_TOP_OVER, also gleich hoch wie l, k, f. Zu hohe Punkte werden flacher, die
+# Breite bleibt (mindestens Stamm). Lücke zur x-Höhe mindestens DOT_MIN_GAP_RATIO × Punktgröße, Höhe
+# mindestens DOT_MIN_ASPECT × Breite.
+DOT_TOP_OVER = 0
+DOT_MIN_GAP_RATIO = 0.33
+DOT_MIN_ASPECT = 0.6
+
+# Die x-Höhe der Kleinbuchstaben sinkt um so viele Einheiten (tools/brom/xheight.py), die Oberlänge bleibt.
+# Grund: damit der Punkt von i, ä … auf Höhe von l enden kann und nicht flach gedrückt wird.
+XHEIGHT_DROP = 20

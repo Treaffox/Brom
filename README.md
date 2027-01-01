@@ -45,7 +45,6 @@ body { font-family: "Brom", system-ui, sans-serif; }
 
 | Feature | Wirkung |
 |---|---|
-| `dlig` | `[Br]` wird zur Element-Kachel |
 | `ss01` | a ohne Fuß |
 | `ss02` | einstöckiges a |
 | `ss03` | l ohne Fuß |

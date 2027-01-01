@@ -39,8 +39,6 @@ def check(p):
         problems.append(f"{p.name}: U+F8FF (Apple-Logo) vorhanden")
     if any(0xE000 <= u <= 0xF8FF for u in f.getBestCmap()):
         problems.append(f"{p.name}: Codepoint im privaten Bereich (PUA) vorhanden")
-    if "Br.element" not in f.getGlyphOrder():
-        problems.append(f"{p.name}: [Br]-Element fehlt")
     if "fvar" in f:
         row["axes"] = [(a.axisTag, a.minValue, a.defaultValue, a.maxValue) for a in f["fvar"].axes]
         row["inst"] = len(f["fvar"].instances)

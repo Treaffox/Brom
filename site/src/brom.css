@@ -1,4 +1,4 @@
-/* [Br]om – Website. Schweizer Raster, kühl, ein Akzent: Brom-Rotbraun. */
+/* Brom – Website. Schweizer Raster, kühl, ein Akzent: Brom-Rotbraun. */
 @font-face {
   font-family: "Brom";
   src: url("fonts/Brom-Roman-VF.woff2?v={{V}}") format("woff2");
@@ -57,7 +57,6 @@ code { font-family: inherit; font-feature-settings: "tnum", "ss09"; font-size: .
   background: var(--surface); border: 1px solid var(--line); padding: 0 .3em; }
 h1, h2, h3, h4 { margin: 0; font-weight: 700; letter-spacing: -.015em; line-height: 1.15; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.dlig { font-feature-settings: "dlig"; }
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gut); }
 .skip { position: absolute; left: -9999px; }
 .skip:focus { left: 8px; top: 8px; z-index: 10; background: var(--fg); color: var(--bg); padding: 8px 12px; }
@@ -85,10 +84,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 700; letter-spacing: -.015em; line-heig
 .hero { padding: clamp(48px, 9vw, 120px) 0 clamp(40px, 6vw, 80px); border-bottom: 1px solid var(--line); }
 .kicker { margin: 0 0 20px; font-size: 14px; letter-spacing: .02em; color: var(--muted); font-feature-settings: "tnum"; }
 .hero__title { font-size: clamp(56px, 13vw, 184px); font-weight: 800; letter-spacing: -.035em; line-height: .95;
-  margin-left: -.04em; padding: .2em 0; }
-/* Die Element-Kachel steht in voller Versalgröße und ragt etwa .2em über die Zeile
-   hinaus (Padding oben); nach ihr kein negatives Spacing, sonst klebt das „o“ am Rahmen. */
-.hero__title .dlig, .brand__name .dlig { letter-spacing: 0; }
+  margin-left: -.04em; padding: .06em 0; }
 .hero__trfx { font-weight: 200; }
 .hero__lead { max-width: 640px; font-size: clamp(19px, 2.2vw, 24px); line-height: 1.4; margin: 28px 0 0; color: var(--muted); }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
@@ -157,9 +153,6 @@ select { font: inherit; font-size: 15px; color: var(--fg); background: var(--sur
   border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .prin__show span:nth-child(2n) { border-right: 0; }
 .prin__show span:nth-child(n+3) { border-bottom: 0; }
-.prin__show .dlig { color: var(--accent); }
-/* Die Kachel ist rund 1,5em breit (Br in voller Größe), deshalb kleiner und in der Zelle mittig. */
-.prin__show span.dlig { font-size: clamp(56px, 9.2vw, 118px); display: flex; align-items: center; justify-content: center; }
 .prin__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; }
 .prin__list h3 { font-size: 18px; margin-bottom: 6px; }
 .prin__list p { margin: 0; color: var(--muted); font-size: 16px; }
@@ -174,7 +167,7 @@ select { font: inherit; font-size: 15px; color: var(--fg); background: var(--sur
 .seg__b.is-on { background: var(--fg); color: var(--bg); }
 .gwrap { display: grid; grid-template-columns: 240px 1fr; gap: 32px; align-items: start; }
 .ginfo { position: sticky; top: 84px; background: var(--surface); border: 1px solid var(--line); padding: 16px; }
-.ginfo__ch { font-size: 120px; line-height: 1.1; text-align: center; min-height: 1.2em; font-feature-settings: "dlig";
+.ginfo__ch { font-size: 120px; line-height: 1.1; text-align: center; min-height: 1.2em;
   border-bottom: 1px solid var(--line); padding-bottom: 8px; overflow: hidden; }
 .ginfo__cp { margin: 12px 0 2px; font-weight: 600; font-feature-settings: "tnum"; }
 .ginfo__n { margin: 0; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; min-height: 2.6em; }
@@ -197,7 +190,7 @@ select { font: inherit; font-size: 15px; color: var(--fg); background: var(--sur
 .ftable thead th { font-size: 13px; color: var(--muted); font-weight: 400; border-bottom: 1px solid var(--line-strong); }
 .ftable td.fx { font-size: 24px; white-space: nowrap; }
 .ftable td:nth-child(2) { color: var(--muted); }
-.ff-dlig { font-feature-settings: "dlig"; } .ff-ss01 { font-feature-settings: "ss01"; } .ff-ss02 { font-feature-settings: "ss02"; }
+.ff-ss01 { font-feature-settings: "ss01"; } .ff-ss02 { font-feature-settings: "ss02"; }
 .ff-ss03 { font-feature-settings: "ss03"; } .ff-ss04 { font-feature-settings: "ss04"; } .ff-ss05 { font-feature-settings: "ss05"; }
 .ff-ss06 { font-feature-settings: "ss06"; } .ff-ss07 { font-feature-settings: "ss07"; } .ff-ss08 { font-feature-settings: "ss08"; }
 .ff-ss09 { font-feature-settings: "ss09"; } .ff-ss10 { font-feature-settings: "ss10"; } .ff-tnum { font-feature-settings: "tnum"; }

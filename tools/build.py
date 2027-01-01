@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kompletter Build von [Br]om.
+"""Kompletter Build von Brom.
 
   build.py [--skip-prepare] [--skip-static]
 

@@ -1,4 +1,4 @@
-// [Br]om – Website. Kein Inline-Code (CSP), alles hier.
+// Brom – Website. Kein Inline-Code (CSP), alles hier.
 (function () {
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); };

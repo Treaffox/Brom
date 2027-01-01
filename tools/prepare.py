@@ -24,8 +24,9 @@ from brom import config as C
 from brom.ufo_ops import load_master, lerp_font, track_font
 from brom.squircle import squircle_glyph
 from brom.inter_import import select, import_into, add_stack_anchors
-from brom.element import build_element, FEATURE as ELEMENT_FEATURE
-from brom.dots import find_dots, square_dots, widen_round_dots, space_dieresis, straighten_bars, widen_bars_to_dot, open_dot_gaps
+from brom.xheight import lower_xheight
+from brom.tallstems import raise_short_stems
+from brom.dots import fit_dot_heights, find_dots, square_dots, widen_round_dots, space_dieresis, straighten_bars, widen_bars_to_dot, open_dot_gaps
 from brom.tips import find_tips, sharpen_tips
 from brom.joins import find_steps, smooth_steps
 from brom.inter_import import stem_at
@@ -258,15 +259,18 @@ def prepare_style(style, log):
         smooth_steps(f, step_sel)
         rep = import_into(f, inter, selection, st["italic_angle"], inter_angle)
         rep["tips_sharpened"] = tips_done
+        rep["xheight_lowered"] = lower_xheight(f, C.XHEIGHT_DROP, st["italic_angle"])
+        rep["stems_raised"] = sorted(raise_short_stems(f, st["italic_angle"]))
         i_stem = stem_at(f, "i", 265) or 0  # Stammbreite des i (waagrechter Schnitt, unabhängig von der Neigung)
         rep["dots_squared"] = square_dots(f, dot_sel, st["italic_angle"], min_side=i_stem)
         rep["round_dots_widened"] = widen_round_dots(f, i_stem, st["italic_angle"])
         rep["bars_straightened"] = straighten_bars(f, st["italic_angle"])
         rep["bars_widened_to_dot"] = widen_bars_to_dot(f, st["italic_angle"])
-        rep["dot_gaps_opened"] = open_dot_gaps(f, C.DOT_GAP_RATIO, st["italic_angle"], top_ratio=C.DOT_TOP_RATIO)
+        rep["dot_gaps_opened"] = open_dot_gaps(f, C.DOT_GAP_RATIO, st["italic_angle"])
         # Schmales Dieresis (ï ї): zwei stammbreite Punkte brauchen mehr Platz als vorher.
         rep["dieresis_spaced"] = space_dieresis(f, 35, st["italic_angle"])
         rep["dieresis_ss08_spaced"] = space_dieresis(f, 20, st["italic_angle"], r"^dieresiscomb\.narrow\.ss08$")
+        rep["dots_fitted"] = fit_dot_heights(f, st["italic_angle"], C.DOT_TOP_OVER, C.DOT_MIN_GAP_RATIO, C.DOT_MIN_ASPECT)
         kc, ki = C.SQUIRCLE[m]
         n = sum(squircle_glyph(g, kc, ki, st["italic_angle"]) for g in f)
         track_font(f, C.TRACKING[m])
@@ -277,8 +281,6 @@ def prepare_style(style, log):
         for flt in f.lib.get("com.github.googlei18n.ufo2ft.filters", []):
             if flt.get("name") == "eraseOpenCorners":
                 flt["exclude"] = imported
-        build_element(f, st["italic_angle"])
-        f.features.text = f.features.text.rstrip() + "\n" + ELEMENT_FEATURE
         set_categories(f)
         skip = set_skip_export(f)
         rep["skip_export"] = len(skip)

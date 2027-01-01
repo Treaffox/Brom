@@ -1,5 +1,30 @@
 # Änderungsprotokoll – Brom
 
+## [0.3.9] – 2026-11-23
+
+### Korrigiert
+- **t gleich hoch wie l:** Der Schaft von t endete bei 648–661 und damit rund 50–60 Einheiten unter b d h k l f (710). Geist zeichnet das t absichtlich kürzer, bei Brom reicht der Schaft jetzt wie bei den anderen Oberlängen bis 710. Dasselbe gilt für die Zeichen mit t-Schaft (ţ ț ŧ ṯ ƫ ȶ ʈ ʦ ʨ ť) sowie für ψ, ѱ, ѣ und ҍ, deren Schaft ebenfalls bei rund 650 endete. Akzente über dem t (ṫ ẗ) rücken entsprechend nach oben. Gilt in allen Gewichten, aufrecht und kursiv.
+
+
+## [0.3.8] – 2026-11-23
+
+### Entfernt
+- **Element-Kachel [Br]:** Das Zeichen `Br.element` (Kachel „Br“ wie im Periodensystem) ist aus der Schrift entfernt, ebenso die zugehörige `dlig`-Regel für die Folge `[Br]`. Die übrigen Ligaturen unter `dlig` bleiben. Auf der Website ist die Kachel in Titel, Kopfzeile und Abschnitt „Prinzip“ durch normalen Text ersetzt, der Eintrag „[Br] als Zeichen“ und die `dlig`-Zeile in der Featuretabelle entfallen. Die Version 0.3.7 und älter enthalten die Kachel weiterhin.
+
+
+## [0.3.7] – 2026-11-23
+
+### Geändert
+- **Niedrigere x-Höhe:** Die Kleinbuchstaben sind in allen Gewichten 20 Einheiten niedriger (Regular und leichter 510 statt 530, Black 519 statt 539, ca. 4 %). Grundlinie und Oberlänge (710, Höhe von l und der Versalien) bleiben. Der Rumpf der Buchstaben wird senkrecht gestaucht, die Schäfte von b d h k l entsprechend länger; waagrechte Striche unter der x-Höhe werden dabei rund 4 % dünner. Gilt für Latein, Griechisch und Kyrillisch, aufrecht und kursiv, einschließlich Kapitälchen und Varianten. Akzente über Kleinbuchstaben rücken mit nach unten, Akzente über Versalien und unter der Grundlinie bleiben. Hoch-/Tiefgestelltes, Zähler/Nenner und eingekreiste Zeichen bleiben unverändert.
+
+### Korrigiert
+- **Punkte enden auf Höhe der hohen Buchstaben:** Bei i, j, ï, fi und allen Kleinbuchstaben mit Punkt oder Trema (ä ö ü ë ė ċ ż ġ ÿ …) endet der Punkt ab Regular exakt auf der Oberlänge (710), genau wie l, k, f und die Versalien (vorher Bold 780, Black 816). Die Punktbreite bleibt gleich dem Stamm. Weil die x-Höhe niedriger ist, bleibt der Punkt dabei fast quadratisch: Regular 93 × 93, Bold 147 × 124, ExtraBold 165 × 134, Black 183 × 144, mit 47–107 Einheiten Lücke zum Stamm. Thin bis Light bleiben quadratisch und liegen mit 687–702 leicht unter 710. Gilt aufrecht und kursiv, auch für die runden Punkte (ss08). Die Punkte über Großbuchstaben (Ä …) bleiben unverändert.
+
+## [0.3.6] – 2026-11-23
+
+### Korrigiert
+- **Punkte stehen tiefer, näher an der Oberlänge:** Bei i, j, ï, fi und allen Kleinbuchstaben mit Punkt oder Trema (ä ö ü ë ė ċ ż ġ ÿ …) stand der Punkt in Bold 70 und in Black 106 Einheiten über l, k, f und den Versalien (bei Geist stehen i und l praktisch gleich hoch, Black +20). Der Punkt rückt jetzt tiefer, ohne seine Größe zu ändern: Er bleibt quadratisch und mindestens so breit wie der Stamm. Die Oberkante liegt höchstens 20 Einheiten über der Oberlänge (710), solange dabei die Lücke zum Buchstaben darunter mindestens 15 % der Punktgröße bleibt. Das gilt bis etwa Bold (Oberkante 739 statt 780, Lücke zum Stamm 57 statt 98). In Black reicht der Platz dafür nicht (Punkt 183 × 183, x-Höhe 539), dort liegt der Punkt bei 749 statt 816 über der Oberlänge, die Lücke beträgt 27 Einheiten. Regular und leichter sind unverändert (Regular 725). Gilt aufrecht und kursiv, auch für die runden Punkte (ss08). Die Punkte über Großbuchstaben (Ä …) bleiben unverändert.
+
 ## [0.3.5] – 2026-11-19
 
 ### Korrigiert

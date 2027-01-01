@@ -34,9 +34,6 @@ async function run(type, name) {
     ok(loaded >= 1, `${tag}: keine Brom-Fontdatei geladen (${loaded})`);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     ok(overflow <= 0, `${tag}: horizontaler Überlauf ${overflow}px`);
-    // dlig im Titel: [Br] wird zu einem Glyph (Breite kleiner als vier Zeichen)
-    const dligW = await page.evaluate(() => { const s = document.querySelector(".hero__title .dlig"); return s.getBoundingClientRect().width / parseFloat(getComputedStyle(s).fontSize); });
-    ok(dligW < 1.6, `${tag}: [Br]-Ligatur greift nicht (Breite ${dligW.toFixed(2)} em)`);
     // Codeblöcke in Brom (Browser setzen für pre sonst monospace)
     const preFonts = await page.$$eval("pre, code", (es) => es.map((e) => getComputedStyle(e).fontFamily));
     ok(preFonts.length > 0 && preFonts.every((f) => f.includes("Brom")), `${tag}: pre/code nicht in Brom (${[...new Set(preFonts)]})`);
@@ -78,14 +75,14 @@ async function run(type, name) {
       const r = await ctx.request.get(h);
       ok(r.status() === 200 && Number(r.headers()["content-length"] || (await r.body()).length) > 1000, `${tag}: Download ${h} ${r.status()}`);
     }
-    // Feste URLs für Apps (/latest/): erreichbar, CORS offen, no-cache, Versionsnummer passt zur Seite
+    // Feste URLs für Apps (/latest/): erreichbar, CORS offen, stale-while-revalidate, Versionsnummer passt zur Seite
     const lver = await (await ctx.request.get(BASE + "/latest/version.json")).json();
     const rver = await (await ctx.request.get(BASE + "/version.json")).json();
     ok(lver.version === rver.version, `${tag}: latest/version.json ${lver.version} != version.json ${rver.version}`);
     for (const u of [lver.css, lver.files.upright, lver.files.italic, lver.files.package, "https://brom.trfx.de/latest/version.json"]) {
       const r = await ctx.request.get(BASE + new URL(u).pathname);
       const h = r.headers();
-      ok(r.status() === 200 && h["access-control-allow-origin"] === "*" && /no-cache/.test(h["cache-control"] || ""),
+      ok(r.status() === 200 && h["access-control-allow-origin"] === "*" && /stale-while-revalidate/.test(h["cache-control"] || ""),
         `${tag}: feste URL ${u} ${r.status()} cors=${h["access-control-allow-origin"]} cache=${h["cache-control"]}`);
     }
     const lcss = await (await ctx.request.get(BASE + "/latest/brom.css")).text();

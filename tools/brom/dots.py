@@ -292,7 +292,7 @@ def widen_bars_to_dot(font, italic_angle=0.0):
     return n
 
 
-def open_dot_gaps(font, ratio, italic_angle=0.0, top_ratio=None):
+def open_dot_gaps(font, ratio, italic_angle=0.0):
     """Mehr Platz zwischen Punkt und Strich bei i, j (und allem mit Punkt auf i/j), ï, ! ¡ ? ¿.
 
     Der Zuschlag ist ratio × Punktbreite, damit er in jedem Gewicht mitwächst (Black hat
@@ -300,15 +300,8 @@ def open_dot_gaps(font, ratio, italic_angle=0.0, top_ratio=None):
     nach oben), bei ! und ? rückt die Strichkante zum Punkt hin zurück, die Grundlinie
     und die Oberkante (Versalhöhe) bleiben. Bei ¡ ¿ umgekehrt. Alle Rückungen laufen
     entlang der Neigung. Gibt die Anzahl der geänderten Glyphen zurück.
-
-    top_ratio: Der Punkt über i/j reicht höchstens bis Oberlänge (Höhe von l) + top_ratio ×
-    Punktgröße. Ist er höher, rückt er herunter (der Zuschlag kann dann auch null oder
-    negativ werden), sonst stünde er in den schweren Gewichten zu weit über l, k, f."""
+    """
     tan = math.tan(math.radians(-italic_angle)) if italic_angle else 0.0
-    asc = None
-    if top_ratio is not None and "l" in font:
-        ls = [p.y for c in font["l"].contours for p in c.points]
-        asc = max(ls) if ls else None
     n = 0
     for g in font:
         changed = False
@@ -321,12 +314,8 @@ def open_dot_gaps(font, ratio, italic_angle=0.0, top_ratio=None):
                     ys = [p.y for c in base.contours for p in c.points]
                     if not us:
                         continue
-                    size = max(ys) - min(ys)  # Punktgröße (Höhe eines Punkts, bei ï nicht die Paarbreite)
-                    d = round(ratio * size)
+                    d = round(ratio * (max(us) - min(us)))
                     t = list(comp.transformation)
-                    if asc is not None:
-                        top = max(ys) * t[3] + t[5]
-                        d = min(d, round(asc + top_ratio * size - top))
                     t[4] = t[4] + d * tan
                     t[5] = t[5] + d
                     comp.transformation = tuple(t)
@@ -348,4 +337,91 @@ def open_dot_gaps(font, ratio, italic_angle=0.0, top_ratio=None):
                 changed = True
         if changed:
             n += 1
+    return n
+
+
+# ---------------------------------------------------------------------------------------
+# Höhe der Punkte auf Kleinbuchstaben: nie über der Oberlänge (wie bei Geist).
+
+ACCENT_DOT = re.compile(r"^(dotaccentcomb|dieresiscomb)(\.narrow)?(\.ss08)?$")
+
+
+def fit_dot_heights(font, italic_angle, top_over, gap_ratio, min_aspect):
+    """Punkte auf i, j, ï, fi und auf allen Kleinbuchstaben mit Punkt oder Trema (ä ö ü ë ė ċ ż ġ ÿ …)
+    enden höchstens bei Oberlänge (Höhe von l) + top_over. Die quadratischen Punkte wachsen mit dem
+    Gewicht nach oben und standen sonst in Bold bis 40, in Black bis 70 Einheiten über l, k, f
+    (bei Geist stehen i und l gleich hoch).
+
+    Ist ein Punkt zu hoch, bleibt seine Oberkante auf dieser Grenze und er wird flacher. Die Breite
+    bleibt (immer so breit wie der Stamm, notfalls weniger hoch).
+    Die Lücke zur x-Höhe beträgt dann gap_ratio × neue Punkthöhe, die Höhe mindestens min_aspect × Breite
+    (dann rückt der Punkt tiefer). Betrifft nur Gewichte ab etwa Regular/Medium; leichtere Punkte bleiben quadratisch.
+
+    Damit alle Master gleich aufgebaut sind, wird der Punkt bei jedem passenden Zeichen und in jedem
+    Master als eigene Kontur in das Zeichen kopiert (Komponente entfällt), auch wenn er unverändert
+    bleibt. Passend: Basis unter dem Punkt höchstens 30 Einheiten über der x-Höhe, also keine
+    Versalien und keine gestapelten Akzente. Gibt die Anzahl der Zeichen zurück."""
+    tan = math.tan(math.radians(-italic_angle)) if italic_angle else 0.0
+    if "l" not in font or "idotless" not in font:
+        return 0
+    asc = max(p.y for c in font["l"].contours for p in c.points)
+    xh = font["idotless"].getBounds(font)[3]
+    limit = asc + top_over
+    n = 0
+    for g in font:
+        comps = list(g.components)
+        dots = [c for c in comps if ACCENT_DOT.match(c.baseGlyph)]
+        if not dots or g.contours:
+            continue
+        others = [c for c in comps if c not in dots]
+        if not others:
+            continue
+        changed = False
+        for comp in dots:
+            base = font[comp.baseGlyph]
+            pts = [p for c in base.contours for p in c.points]
+            xx, xy, yx, yy, dx, dy = comp.transformation
+            if not pts or (xx, xy, yx, yy) != (1, 0, 0, 1):
+                continue
+            # Was steht unter dem Punkt? Nur Komponenten, die sich waagrecht mit ihm überlappen.
+            x0, x1 = min(p.x for p in pts) + dx, max(p.x for p in pts) + dx
+            base_top, ok = None, True
+            cands = []  # (Abstand in x, Oberkante) je Komponente unter dem Punkt
+            for c in others:
+                if c.baseGlyph not in font:
+                    ok = False
+                    break
+                b = font[c.baseGlyph].getBounds(font)
+                if b is None:
+                    continue
+                cx0, cx1 = b[0] + c.transformation[4], b[2] + c.transformation[4]
+                gap = max(cx0 - x1, x0 - cx1, 0)  # 0 = überlappt waagrecht
+                cands.append((gap, b[3] * c.transformation[3] + c.transformation[5]))
+            if cands:
+                near = min(g_ for g_, _ in cands)
+                base_top = max(t for g_, t in cands if g_ == near)  # überlappend, sonst der nächste
+            if not ok or base_top is None or base_top > xh + 30:
+                continue
+            by0 = min(p.y for p in pts)
+            h = max(p.y for p in pts) - by0
+            bottom = by0 + dy
+            new_h, new_bottom = h, bottom
+            if bottom + h > limit:
+                new_h = min(h, max((limit - xh) / (1 + gap_ratio), min_aspect * h))
+                new_bottom = limit - new_h
+            new_h, new_bottom = round(new_h), round(new_bottom)
+            k = new_h / h
+            ndy = new_bottom - by0
+            pp = g.getPointPen()
+            for c in base.contours:
+                pp.beginPath()
+                for p in c.points:
+                    ys = by0 + k * (p.y - by0)  # nur senkrecht gestaucht, Breite bleibt
+                    Y = ys + ndy
+                    X = p.x + dx + tan * (Y - p.y - dy)  # entlang der Neigung
+                    pp.addPoint((round(X), round(Y)), segmentType=p.type, smooth=p.smooth)
+                pp.endPath()
+            g.components.remove(comp)
+            changed = True
+        n += changed
     return n

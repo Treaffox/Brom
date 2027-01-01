@@ -76,7 +76,6 @@ GROUPS = [("alle", "Alle"), ("latein", "Latein"), ("griechisch", "Griechisch"), 
           ("ziffern", "Ziffern"), ("symbole", "Symbole")]
 
 FEATURES = [
-    ("dlig", "Element-Kachel für die Folge [Br]", "Brom [Br]"),
     ("ss01", "a ohne Fuß", "Datenblatt"),
     ("ss02", "Einstöckiges a", "Datenblatt"),
     ("ss03", "l ohne Fuß", "Ventil 11 l"),
@@ -243,7 +242,7 @@ def page(title, body, desc, extra_head=""):
   <div class="wrap top__inner">
     <a class="brand" href="/" aria-label="Brom, Startseite">
       <img class="brand__logo" src="assets/brand/trfx-logo.svg?v={V}" alt="TRFX.DE" width="122" height="18">
-      <span class="brand__name"><span class="dlig">[Br]</span>om</span>
+      <span class="brand__name">Brom</span>
     </a>
     <nav class="nav" aria-label="Hauptnavigation">
       <a href="/#tester">Tester</a><a href="/#gewichte">Gewichte</a><a href="/#prinzip">Prinzip</a>
@@ -327,7 +326,7 @@ def build():
     hero = f"""<section class="hero" aria-labelledby="hero-t">
   <div class="wrap">
     <p class="kicker">Eine Schrift von TRFX.DE · Version {V} · Open Font License</p>
-    <h1 id="hero-t" class="hero__title" aria-label="Brom"><span class="dlig">[Br]</span>om</h1>
+    <h1 id="hero-t" class="hero__title" aria-label="Brom">Brom</h1>
     <p class="hero__lead">Eine technische Sans für Interfaces und Technik. Eckig, sachlich und ruhig, mit straffen Rundungen. Von Thin bis Black lesbar.</p>
     <div class="hero__cta">
       <a class="btn btn--solid" href="{dl(zip_name)}" download>Herunterladen <span class="btn__meta">ZIP · {human(sizes[zip_name])}</span></a>
@@ -385,13 +384,12 @@ def build():
 
     principle = section("03", "prinzip", "Prinzip", "", f"""
 <div class="prin">
-  <div class="prin__show" aria-hidden="true"><span class="w200">o</span><span class="w500">O</span><span class="w900">0</span><span class="w900 dlig">[Br]</span></div>
+  <div class="prin__show" aria-hidden="true"><span class="w200">o</span><span class="w500">O</span><span class="w900">0</span><span class="w900">e</span></div>
   <ul class="prin__list">
     <li><h3>Straffe Rundungen</h3><p>Bögen sind zur Ecke hin gestrafft, wie ein abgerundetes Rechteck. Innenformen stärker als Außenformen: So bleiben Punzen offen, und Diagonalen werden nicht klumpig.</p></li>
     <li><h3>Lesbar bis Black</h3><p>Der schwerste Schnitt ist bewusst etwas leichter und läuft weiter. Bei 900 bleiben a, e, s und g offen.</p></li>
     <li><h3>Schweizer Grundform</h3><p>Neutrale Proportionen, waagrechte Strichenden, wenig Kontrast. Kühl und sachlich, ohne tot zu wirken.</p></li>
     <li><h3>Technisch eindeutig</h3><p>Ziffern mit fester Breite, 0 mit Schrägstrich, I mit Serifen und andere Alternativen über OpenType. Il1 und 0O lassen sich unterscheiden, wo es darauf ankommt.</p></li>
-    <li><h3>[Br] als Zeichen</h3><p>Die Element-Kachel ist Teil der Schrift: Mit <code>dlig</code> wird aus <code>[Br]</code> die Kachel.</p></li>
     <li><h3>Herkunft</h3><p>Basis ist Geist, ergänzt um Zeichen aus Inter, beide unter der Open Font License. Die gestrafften Bögen sind von IBM Plex Sans inspiriert.</p></li>
   </ul>
 </div>""")
